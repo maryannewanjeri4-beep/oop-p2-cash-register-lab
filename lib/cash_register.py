@@ -36,12 +36,14 @@ class CashRegister:
         if self.discount == 0:
             print("There is no discount to apply.")
             return
+
         discount_amount = self.total * (self.discount / 100)
         self.total -= discount_amount
+        print(f"After the discount, the total comes to ${int(self.total)}.")
 
     def void_last_transaction(self):
         if len(self.previous_transactions) == 0:
-            print("There is no discount to apply.")
+            print("There is no transaction to void.")
             return
 
         last_transaction = self.previous_transactions.pop()
@@ -49,5 +51,3 @@ class CashRegister:
 
         for i in range(last_transaction["quantity"]):
             self.items.pop()
-
-
